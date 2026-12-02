@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.19.3 (2026-12-02)
+
+## What's Changed
+* chore: add CODEOWNERS file by @cb80 in https://github.com/openkcm/plugin-sdk/pull/200
+* fix(deps): bump actions/create-github-app-token from 3.3.0 to 3.4.0 in the actions-group group by @dependabot[bot] in https://github.com/openkcm/plugin-sdk/pull/199
+* feat: add replica regions into create key request/response by @minh-nghia in https://github.com/openkcm/plugin-sdk/pull/202
+
+
+**Full Changelog**: https://github.com/openkcm/plugin-sdk/compare/v0.19.2...v0.19.3
+
 ## 0.19.2 (2026-11-25)
 
 ## What's Changed
