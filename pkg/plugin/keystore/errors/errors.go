@@ -49,6 +49,10 @@ var (
 	// The caller should retry GetImportParameters after a short delay.
 	StatusImportJobNotReady = status.New(
 		codes.Unavailable, "import job is not yet ready; please retry GetImportParameters after a few seconds")
+
+	// StatusReplicaKeyCreationFailed indicates that the creation of replica keys failed
+	StatusReplicaKeyCreationFailed = status.New(
+		codes.InvalidArgument, "failed to create replica key in the keystore provider")
 )
 
 // NewGrpcErrorWithDetails creates a gRPC error with the given status and metadata mapping.

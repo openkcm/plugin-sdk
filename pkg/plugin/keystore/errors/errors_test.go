@@ -79,3 +79,26 @@ func TestGetDetails_NormalError(t *testing.T) {
 	assert.Equal(t, "", reason)
 	assert.Nil(t, meta)
 }
+
+func TestStatusReplicaKeyCreationFailed_IsStatus(t *testing.T) {
+	err := keystoreErrs.NewGrpcErrorWithDetails(
+		keystoreErrs.StatusReplicaKeyCreationFailed,
+		"REPLICA_KEY_CREATION_FAILED",
+		map[string]string{"region": "europe", "cause": "AccessDenied"},
+	)
+	assert.True(t, keystoreErrs.IsStatus(err, keystoreErrs.StatusReplicaKeyCreationFailed))
+	assert.False(t, keystoreErrs.IsStatus(err, keystoreErrs.StatusKeyNotFound))
+}
+
+func TestStatusReplicaKeyCreationFailed_MetadataPropagated(t *testing.T) {
+	region := "us-east-1"
+	cause := "kms:ReplicateKey denied"
+	err := keystoreErrs.NewGrpcErrorWithDetails(
+		keystoreErrs.StatusReplicaKeyCreationFailed,
+		"REPLICA_KEY_CREATION_FAILED",
+		map[string]string{"region": region, "cause": cause},
+	)
+	_, meta := keystoreErrs.GetDetails(err)
+	assert.Equal(t, region, meta["region"])
+	assert.Equal(t, cause, meta["cause"])
+}
