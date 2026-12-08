@@ -31,6 +31,9 @@ service KeystoreProvider {
   // Some keystore providers require periodic renewal of the underlying account.
   // This action renews the keystore instance, e.g. extend lease, or re-confirm attributes.
   rpc RenewKeystore(RenewKeystoreRequest) returns (RenewKeystoreResponse);
+  // Idempotently reconcile keystore role permissions so they contain exactly the
+  // actions declared by the plugin's current PermissionVersion.
+  rpc ReconcilePermissions(ReconcilePermissionsRequest) returns (ReconcilePermissionsResponse);
 }
 
 // SupportedRegion represents a region where the keystore can be created or accessed.
@@ -156,3 +159,18 @@ message RenewKeystoreRequest {
 }
 
 message RenewKeystoreResponse {}
+
+// ReconcilePermissionsRequest asks the management plugin to bring the
+// provider principal's permissions up to date with the supplied list.
+message ReconcilePermissionsRequest {
+  // config carries the role-management access data
+  plugin.keystore.common.v1.KeystoreInstanceConfig config = 1;
+  // permissions is the complete list of permissions the provider principal
+  // must be granted, as declared by the operations plugin's RequiredPermissions().
+  repeated string permissions = 2;
+  // permission_version is the version number from the operations plugin; the
+  // caller stores this in ManagementConfig.PermissionVersion on success.
+  uint32 permission_version = 3;
+}
+
+message ReconcilePermissionsResponse {}

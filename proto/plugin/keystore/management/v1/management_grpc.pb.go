@@ -26,6 +26,7 @@ const (
 	KeystoreProvider_GetKeystoreStatus_FullMethodName     = "/plugin.keystore.management.v1.KeystoreProvider/GetKeystoreStatus"
 	KeystoreProvider_FinalizeKeystoreSetup_FullMethodName = "/plugin.keystore.management.v1.KeystoreProvider/FinalizeKeystoreSetup"
 	KeystoreProvider_RenewKeystore_FullMethodName         = "/plugin.keystore.management.v1.KeystoreProvider/RenewKeystore"
+	KeystoreProvider_ReconcilePermissions_FullMethodName  = "/plugin.keystore.management.v1.KeystoreProvider/ReconcilePermissions"
 )
 
 // KeystoreProviderClient is the client API for KeystoreProvider service.
@@ -47,6 +48,9 @@ type KeystoreProviderClient interface {
 	// Some keystore providers require periodic renewal of the underlying account.
 	// This action renews the keystore instance, e.g. extend lease, or re-confirm attributes.
 	RenewKeystore(ctx context.Context, in *RenewKeystoreRequest, opts ...grpc.CallOption) (*RenewKeystoreResponse, error)
+	// Idempotently reconcile keystore role permissions so they contain exactly the
+	// actions declared by the plugin's current PermissionVersion.
+	ReconcilePermissions(ctx context.Context, in *ReconcilePermissionsRequest, opts ...grpc.CallOption) (*ReconcilePermissionsResponse, error)
 }
 
 type keystoreProviderClient struct {
@@ -127,6 +131,16 @@ func (c *keystoreProviderClient) RenewKeystore(ctx context.Context, in *RenewKey
 	return out, nil
 }
 
+func (c *keystoreProviderClient) ReconcilePermissions(ctx context.Context, in *ReconcilePermissionsRequest, opts ...grpc.CallOption) (*ReconcilePermissionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ReconcilePermissionsResponse)
+	err := c.cc.Invoke(ctx, KeystoreProvider_ReconcilePermissions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // KeystoreProviderServer is the server API for KeystoreProvider service.
 // All implementations must embed UnimplementedKeystoreProviderServer
 // for forward compatibility.
@@ -146,6 +160,9 @@ type KeystoreProviderServer interface {
 	// Some keystore providers require periodic renewal of the underlying account.
 	// This action renews the keystore instance, e.g. extend lease, or re-confirm attributes.
 	RenewKeystore(context.Context, *RenewKeystoreRequest) (*RenewKeystoreResponse, error)
+	// Idempotently reconcile keystore role permissions so they contain exactly the
+	// actions declared by the plugin's current PermissionVersion.
+	ReconcilePermissions(context.Context, *ReconcilePermissionsRequest) (*ReconcilePermissionsResponse, error)
 	mustEmbedUnimplementedKeystoreProviderServer()
 }
 
@@ -176,6 +193,9 @@ func (UnimplementedKeystoreProviderServer) FinalizeKeystoreSetup(context.Context
 }
 func (UnimplementedKeystoreProviderServer) RenewKeystore(context.Context, *RenewKeystoreRequest) (*RenewKeystoreResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RenewKeystore not implemented")
+}
+func (UnimplementedKeystoreProviderServer) ReconcilePermissions(context.Context, *ReconcilePermissionsRequest) (*ReconcilePermissionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReconcilePermissions not implemented")
 }
 func (UnimplementedKeystoreProviderServer) mustEmbedUnimplementedKeystoreProviderServer() {}
 func (UnimplementedKeystoreProviderServer) testEmbeddedByValue()                          {}
@@ -324,6 +344,24 @@ func _KeystoreProvider_RenewKeystore_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _KeystoreProvider_ReconcilePermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReconcilePermissionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KeystoreProviderServer).ReconcilePermissions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KeystoreProvider_ReconcilePermissions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KeystoreProviderServer).ReconcilePermissions(ctx, req.(*ReconcilePermissionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // KeystoreProvider_ServiceDesc is the grpc.ServiceDesc for KeystoreProvider service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -358,6 +396,10 @@ var KeystoreProvider_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RenewKeystore",
 			Handler:    _KeystoreProvider_RenewKeystore_Handler,
+		},
+		{
+			MethodName: "ReconcilePermissions",
+			Handler:    _KeystoreProvider_ReconcilePermissions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -1027,6 +1027,109 @@ func (*RenewKeystoreResponse) Descriptor() ([]byte, []int) {
 	return file_plugin_keystore_management_v1_management_proto_rawDescGZIP(), []int{15}
 }
 
+// ReconcilePermissionsRequest asks the management plugin to bring the
+// provider principal's permissions up to date with the supplied list.
+type ReconcilePermissionsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// config carries the role-management access data
+	Config *v1.KeystoreInstanceConfig `protobuf:"bytes,1,opt,name=config,proto3" json:"config,omitempty"`
+	// permissions is the complete list of permissions the provider principal
+	// must be granted, as declared by the operations plugin's RequiredPermissions().
+	Permissions []string `protobuf:"bytes,2,rep,name=permissions,proto3" json:"permissions,omitempty"`
+	// permission_version is the version number from the operations plugin; the
+	// caller stores this in ManagementConfig.PermissionVersion on success.
+	PermissionVersion uint32 `protobuf:"varint,3,opt,name=permission_version,json=permissionVersion,proto3" json:"permission_version,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ReconcilePermissionsRequest) Reset() {
+	*x = ReconcilePermissionsRequest{}
+	mi := &file_plugin_keystore_management_v1_management_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReconcilePermissionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReconcilePermissionsRequest) ProtoMessage() {}
+
+func (x *ReconcilePermissionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_plugin_keystore_management_v1_management_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReconcilePermissionsRequest.ProtoReflect.Descriptor instead.
+func (*ReconcilePermissionsRequest) Descriptor() ([]byte, []int) {
+	return file_plugin_keystore_management_v1_management_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ReconcilePermissionsRequest) GetConfig() *v1.KeystoreInstanceConfig {
+	if x != nil {
+		return x.Config
+	}
+	return nil
+}
+
+func (x *ReconcilePermissionsRequest) GetPermissions() []string {
+	if x != nil {
+		return x.Permissions
+	}
+	return nil
+}
+
+func (x *ReconcilePermissionsRequest) GetPermissionVersion() uint32 {
+	if x != nil {
+		return x.PermissionVersion
+	}
+	return 0
+}
+
+type ReconcilePermissionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReconcilePermissionsResponse) Reset() {
+	*x = ReconcilePermissionsResponse{}
+	mi := &file_plugin_keystore_management_v1_management_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReconcilePermissionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReconcilePermissionsResponse) ProtoMessage() {}
+
+func (x *ReconcilePermissionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_plugin_keystore_management_v1_management_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReconcilePermissionsResponse.ProtoReflect.Descriptor instead.
+func (*ReconcilePermissionsResponse) Descriptor() ([]byte, []int) {
+	return file_plugin_keystore_management_v1_management_proto_rawDescGZIP(), []int{17}
+}
+
 var File_plugin_keystore_management_v1_management_proto protoreflect.FileDescriptor
 
 const file_plugin_keystore_management_v1_management_proto_rawDesc = "" +
@@ -1102,7 +1205,12 @@ const file_plugin_keystore_management_v1_management_proto_rawDesc = "" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12/\n" +
 	"\x06values\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06values\"\x17\n" +
-	"\x15RenewKeystoreResponse*\xbd\x01\n" +
+	"\x15RenewKeystoreResponse\"\xb9\x01\n" +
+	"\x1bReconcilePermissionsRequest\x12I\n" +
+	"\x06config\x18\x01 \x01(\v21.plugin.keystore.common.v1.KeystoreInstanceConfigR\x06config\x12 \n" +
+	"\vpermissions\x18\x02 \x03(\tR\vpermissions\x12-\n" +
+	"\x12permission_version\x18\x03 \x01(\rR\x11permissionVersion\"\x1e\n" +
+	"\x1cReconcilePermissionsResponse*\xbd\x01\n" +
 	"\x16KeystoreCreationStatus\x12(\n" +
 	"$KEYSTORE_CREATION_STATUS_UNSPECIFIED\x10\x00\x12#\n" +
 	"\x1fKEYSTORE_CREATION_STATUS_ACTIVE\x10\x01\x12/\n" +
@@ -1111,7 +1219,7 @@ const file_plugin_keystore_management_v1_management_proto_rawDesc = "" +
 	"\tTrustType\x12\x1a\n" +
 	"\x16TRUST_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15TRUST_TYPE_MANAGEMENT\x10\x01\x12\x15\n" +
-	"\x11TRUST_TYPE_CRYPTO\x10\x022\x93\a\n" +
+	"\x11TRUST_TYPE_CRYPTO\x10\x022\xa5\b\n" +
 	"\x10KeystoreProvider\x12}\n" +
 	"\x0eCreateKeystore\x124.plugin.keystore.management.v1.CreateKeystoreRequest\x1a5.plugin.keystore.management.v1.CreateKeystoreResponse\x12}\n" +
 	"\x0eDeleteKeystore\x124.plugin.keystore.management.v1.DeleteKeystoreRequest\x1a5.plugin.keystore.management.v1.DeleteKeystoreResponse\x12q\n" +
@@ -1120,7 +1228,8 @@ const file_plugin_keystore_management_v1_management_proto_rawDesc = "" +
 	"\vRemoveTrust\x121.plugin.keystore.management.v1.RemoveTrustRequest\x1a2.plugin.keystore.management.v1.RemoveTrustResponse\x12\x86\x01\n" +
 	"\x11GetKeystoreStatus\x127.plugin.keystore.management.v1.GetKeystoreStatusRequest\x1a8.plugin.keystore.management.v1.GetKeystoreStatusResponse\x12\x92\x01\n" +
 	"\x15FinalizeKeystoreSetup\x12;.plugin.keystore.management.v1.FinalizeKeystoreSetupRequest\x1a<.plugin.keystore.management.v1.FinalizeKeystoreSetupResponse\x12z\n" +
-	"\rRenewKeystore\x123.plugin.keystore.management.v1.RenewKeystoreRequest\x1a4.plugin.keystore.management.v1.RenewKeystoreResponseBPZNgithub.com/openkcm/plugin-sdk/proto/plugin/keystore/management/v1;managementv1b\x06proto3"
+	"\rRenewKeystore\x123.plugin.keystore.management.v1.RenewKeystoreRequest\x1a4.plugin.keystore.management.v1.RenewKeystoreResponse\x12\x8f\x01\n" +
+	"\x14ReconcilePermissions\x12:.plugin.keystore.management.v1.ReconcilePermissionsRequest\x1a;.plugin.keystore.management.v1.ReconcilePermissionsResponseBPZNgithub.com/openkcm/plugin-sdk/proto/plugin/keystore/management/v1;managementv1b\x06proto3"
 
 var (
 	file_plugin_keystore_management_v1_management_proto_rawDescOnce sync.Once
@@ -1135,7 +1244,7 @@ func file_plugin_keystore_management_v1_management_proto_rawDescGZIP() []byte {
 }
 
 var file_plugin_keystore_management_v1_management_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_plugin_keystore_management_v1_management_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_plugin_keystore_management_v1_management_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_plugin_keystore_management_v1_management_proto_goTypes = []any{
 	(KeystoreCreationStatus)(0),           // 0: plugin.keystore.management.v1.KeystoreCreationStatus
 	(TrustType)(0),                        // 1: plugin.keystore.management.v1.TrustType
@@ -1155,52 +1264,57 @@ var file_plugin_keystore_management_v1_management_proto_goTypes = []any{
 	(*FinalizeKeystoreSetupResponse)(nil), // 15: plugin.keystore.management.v1.FinalizeKeystoreSetupResponse
 	(*RenewKeystoreRequest)(nil),          // 16: plugin.keystore.management.v1.RenewKeystoreRequest
 	(*RenewKeystoreResponse)(nil),         // 17: plugin.keystore.management.v1.RenewKeystoreResponse
-	(*v1.KeystoreInstanceConfig)(nil),     // 18: plugin.keystore.common.v1.KeystoreInstanceConfig
-	(*structpb.Struct)(nil),               // 19: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),         // 20: google.protobuf.Timestamp
+	(*ReconcilePermissionsRequest)(nil),   // 18: plugin.keystore.management.v1.ReconcilePermissionsRequest
+	(*ReconcilePermissionsResponse)(nil),  // 19: plugin.keystore.management.v1.ReconcilePermissionsResponse
+	(*v1.KeystoreInstanceConfig)(nil),     // 20: plugin.keystore.common.v1.KeystoreInstanceConfig
+	(*structpb.Struct)(nil),               // 21: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),         // 22: google.protobuf.Timestamp
 }
 var file_plugin_keystore_management_v1_management_proto_depIdxs = []int32{
-	18, // 0: plugin.keystore.management.v1.ManagementConfig.access_data:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
-	19, // 1: plugin.keystore.management.v1.CreateKeystoreRequest.values:type_name -> google.protobuf.Struct
-	18, // 2: plugin.keystore.management.v1.CreateKeystoreResponse.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	20, // 0: plugin.keystore.management.v1.ManagementConfig.access_data:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	21, // 1: plugin.keystore.management.v1.CreateKeystoreRequest.values:type_name -> google.protobuf.Struct
+	20, // 2: plugin.keystore.management.v1.CreateKeystoreResponse.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
 	3,  // 3: plugin.keystore.management.v1.CreateKeystoreResponse.role_management_config:type_name -> plugin.keystore.management.v1.ManagementConfig
 	3,  // 4: plugin.keystore.management.v1.CreateKeystoreResponse.key_management_config:type_name -> plugin.keystore.management.v1.ManagementConfig
 	2,  // 5: plugin.keystore.management.v1.CreateKeystoreResponse.supported_regions:type_name -> plugin.keystore.management.v1.SupportedRegion
 	0,  // 6: plugin.keystore.management.v1.CreateKeystoreResponse.status:type_name -> plugin.keystore.management.v1.KeystoreCreationStatus
-	20, // 7: plugin.keystore.management.v1.CreateKeystoreResponse.creation_time:type_name -> google.protobuf.Timestamp
-	18, // 8: plugin.keystore.management.v1.DeleteKeystoreRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
-	18, // 9: plugin.keystore.management.v1.GrantTrustRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	22, // 7: plugin.keystore.management.v1.CreateKeystoreResponse.creation_time:type_name -> google.protobuf.Timestamp
+	20, // 8: plugin.keystore.management.v1.DeleteKeystoreRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	20, // 9: plugin.keystore.management.v1.GrantTrustRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
 	1,  // 10: plugin.keystore.management.v1.GrantTrustRequest.type:type_name -> plugin.keystore.management.v1.TrustType
-	19, // 11: plugin.keystore.management.v1.GrantTrustResponse.access_data:type_name -> google.protobuf.Struct
-	18, // 12: plugin.keystore.management.v1.RemoveTrustRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
-	19, // 13: plugin.keystore.management.v1.RemoveTrustRequest.access_data:type_name -> google.protobuf.Struct
+	21, // 11: plugin.keystore.management.v1.GrantTrustResponse.access_data:type_name -> google.protobuf.Struct
+	20, // 12: plugin.keystore.management.v1.RemoveTrustRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	21, // 13: plugin.keystore.management.v1.RemoveTrustRequest.access_data:type_name -> google.protobuf.Struct
 	0,  // 14: plugin.keystore.management.v1.GetKeystoreStatusResponse.status:type_name -> plugin.keystore.management.v1.KeystoreCreationStatus
-	20, // 15: plugin.keystore.management.v1.GetKeystoreStatusResponse.renew_by:type_name -> google.protobuf.Timestamp
-	19, // 16: plugin.keystore.management.v1.FinalizeKeystoreSetupRequest.values:type_name -> google.protobuf.Struct
+	22, // 15: plugin.keystore.management.v1.GetKeystoreStatusResponse.renew_by:type_name -> google.protobuf.Timestamp
+	21, // 16: plugin.keystore.management.v1.FinalizeKeystoreSetupRequest.values:type_name -> google.protobuf.Struct
 	3,  // 17: plugin.keystore.management.v1.FinalizeKeystoreSetupResponse.role_management_config:type_name -> plugin.keystore.management.v1.ManagementConfig
 	3,  // 18: plugin.keystore.management.v1.FinalizeKeystoreSetupResponse.key_management_config:type_name -> plugin.keystore.management.v1.ManagementConfig
 	2,  // 19: plugin.keystore.management.v1.FinalizeKeystoreSetupResponse.supported_regions:type_name -> plugin.keystore.management.v1.SupportedRegion
 	0,  // 20: plugin.keystore.management.v1.FinalizeKeystoreSetupResponse.status:type_name -> plugin.keystore.management.v1.KeystoreCreationStatus
-	19, // 21: plugin.keystore.management.v1.RenewKeystoreRequest.values:type_name -> google.protobuf.Struct
-	4,  // 22: plugin.keystore.management.v1.KeystoreProvider.CreateKeystore:input_type -> plugin.keystore.management.v1.CreateKeystoreRequest
-	6,  // 23: plugin.keystore.management.v1.KeystoreProvider.DeleteKeystore:input_type -> plugin.keystore.management.v1.DeleteKeystoreRequest
-	8,  // 24: plugin.keystore.management.v1.KeystoreProvider.GrantTrust:input_type -> plugin.keystore.management.v1.GrantTrustRequest
-	10, // 25: plugin.keystore.management.v1.KeystoreProvider.RemoveTrust:input_type -> plugin.keystore.management.v1.RemoveTrustRequest
-	12, // 26: plugin.keystore.management.v1.KeystoreProvider.GetKeystoreStatus:input_type -> plugin.keystore.management.v1.GetKeystoreStatusRequest
-	14, // 27: plugin.keystore.management.v1.KeystoreProvider.FinalizeKeystoreSetup:input_type -> plugin.keystore.management.v1.FinalizeKeystoreSetupRequest
-	16, // 28: plugin.keystore.management.v1.KeystoreProvider.RenewKeystore:input_type -> plugin.keystore.management.v1.RenewKeystoreRequest
-	5,  // 29: plugin.keystore.management.v1.KeystoreProvider.CreateKeystore:output_type -> plugin.keystore.management.v1.CreateKeystoreResponse
-	7,  // 30: plugin.keystore.management.v1.KeystoreProvider.DeleteKeystore:output_type -> plugin.keystore.management.v1.DeleteKeystoreResponse
-	9,  // 31: plugin.keystore.management.v1.KeystoreProvider.GrantTrust:output_type -> plugin.keystore.management.v1.GrantTrustResponse
-	11, // 32: plugin.keystore.management.v1.KeystoreProvider.RemoveTrust:output_type -> plugin.keystore.management.v1.RemoveTrustResponse
-	13, // 33: plugin.keystore.management.v1.KeystoreProvider.GetKeystoreStatus:output_type -> plugin.keystore.management.v1.GetKeystoreStatusResponse
-	15, // 34: plugin.keystore.management.v1.KeystoreProvider.FinalizeKeystoreSetup:output_type -> plugin.keystore.management.v1.FinalizeKeystoreSetupResponse
-	17, // 35: plugin.keystore.management.v1.KeystoreProvider.RenewKeystore:output_type -> plugin.keystore.management.v1.RenewKeystoreResponse
-	29, // [29:36] is the sub-list for method output_type
-	22, // [22:29] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	21, // 21: plugin.keystore.management.v1.RenewKeystoreRequest.values:type_name -> google.protobuf.Struct
+	20, // 22: plugin.keystore.management.v1.ReconcilePermissionsRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	4,  // 23: plugin.keystore.management.v1.KeystoreProvider.CreateKeystore:input_type -> plugin.keystore.management.v1.CreateKeystoreRequest
+	6,  // 24: plugin.keystore.management.v1.KeystoreProvider.DeleteKeystore:input_type -> plugin.keystore.management.v1.DeleteKeystoreRequest
+	8,  // 25: plugin.keystore.management.v1.KeystoreProvider.GrantTrust:input_type -> plugin.keystore.management.v1.GrantTrustRequest
+	10, // 26: plugin.keystore.management.v1.KeystoreProvider.RemoveTrust:input_type -> plugin.keystore.management.v1.RemoveTrustRequest
+	12, // 27: plugin.keystore.management.v1.KeystoreProvider.GetKeystoreStatus:input_type -> plugin.keystore.management.v1.GetKeystoreStatusRequest
+	14, // 28: plugin.keystore.management.v1.KeystoreProvider.FinalizeKeystoreSetup:input_type -> plugin.keystore.management.v1.FinalizeKeystoreSetupRequest
+	16, // 29: plugin.keystore.management.v1.KeystoreProvider.RenewKeystore:input_type -> plugin.keystore.management.v1.RenewKeystoreRequest
+	18, // 30: plugin.keystore.management.v1.KeystoreProvider.ReconcilePermissions:input_type -> plugin.keystore.management.v1.ReconcilePermissionsRequest
+	5,  // 31: plugin.keystore.management.v1.KeystoreProvider.CreateKeystore:output_type -> plugin.keystore.management.v1.CreateKeystoreResponse
+	7,  // 32: plugin.keystore.management.v1.KeystoreProvider.DeleteKeystore:output_type -> plugin.keystore.management.v1.DeleteKeystoreResponse
+	9,  // 33: plugin.keystore.management.v1.KeystoreProvider.GrantTrust:output_type -> plugin.keystore.management.v1.GrantTrustResponse
+	11, // 34: plugin.keystore.management.v1.KeystoreProvider.RemoveTrust:output_type -> plugin.keystore.management.v1.RemoveTrustResponse
+	13, // 35: plugin.keystore.management.v1.KeystoreProvider.GetKeystoreStatus:output_type -> plugin.keystore.management.v1.GetKeystoreStatusResponse
+	15, // 36: plugin.keystore.management.v1.KeystoreProvider.FinalizeKeystoreSetup:output_type -> plugin.keystore.management.v1.FinalizeKeystoreSetupResponse
+	17, // 37: plugin.keystore.management.v1.KeystoreProvider.RenewKeystore:output_type -> plugin.keystore.management.v1.RenewKeystoreResponse
+	19, // 38: plugin.keystore.management.v1.KeystoreProvider.ReconcilePermissions:output_type -> plugin.keystore.management.v1.ReconcilePermissionsResponse
+	31, // [31:39] is the sub-list for method output_type
+	23, // [23:31] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_plugin_keystore_management_v1_management_proto_init() }
@@ -1217,7 +1331,7 @@ func file_plugin_keystore_management_v1_management_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_plugin_keystore_management_v1_management_proto_rawDesc), len(file_plugin_keystore_management_v1_management_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   16,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
