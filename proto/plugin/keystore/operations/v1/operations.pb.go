@@ -1491,6 +1491,97 @@ func (x *ExtractKeyRegionResponse) GetRegion() string {
 	return ""
 }
 
+type GetRequiredPermissionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRequiredPermissionsRequest) Reset() {
+	*x = GetRequiredPermissionsRequest{}
+	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRequiredPermissionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRequiredPermissionsRequest) ProtoMessage() {}
+
+func (x *GetRequiredPermissionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRequiredPermissionsRequest.ProtoReflect.Descriptor instead.
+func (*GetRequiredPermissionsRequest) Descriptor() ([]byte, []int) {
+	return file_plugin_keystore_operations_v1_operations_proto_rawDescGZIP(), []int{26}
+}
+
+// GetRequiredPermissionsResponse carries the permissions required by the
+// keystore provider at the declared version.
+type GetRequiredPermissionsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// version must be incremented whenever permissions are added or removed.
+	Version       uint32   `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	Permissions   []string `protobuf:"bytes,2,rep,name=permissions,proto3" json:"permissions,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRequiredPermissionsResponse) Reset() {
+	*x = GetRequiredPermissionsResponse{}
+	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRequiredPermissionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRequiredPermissionsResponse) ProtoMessage() {}
+
+func (x *GetRequiredPermissionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRequiredPermissionsResponse.ProtoReflect.Descriptor instead.
+func (*GetRequiredPermissionsResponse) Descriptor() ([]byte, []int) {
+	return file_plugin_keystore_operations_v1_operations_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *GetRequiredPermissionsResponse) GetVersion() uint32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *GetRequiredPermissionsResponse) GetPermissions() []string {
+	if x != nil {
+		return x.Permissions
+	}
+	return nil
+}
+
 type GetKeyVersionsResponse_KeyVersion struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	VersionId     string                 `protobuf:"bytes,1,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
@@ -1502,7 +1593,7 @@ type GetKeyVersionsResponse_KeyVersion struct {
 
 func (x *GetKeyVersionsResponse_KeyVersion) Reset() {
 	*x = GetKeyVersionsResponse_KeyVersion{}
-	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[26]
+	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1514,7 +1605,7 @@ func (x *GetKeyVersionsResponse_KeyVersion) String() string {
 func (*GetKeyVersionsResponse_KeyVersion) ProtoMessage() {}
 
 func (x *GetKeyVersionsResponse_KeyVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[26]
+	mi := &file_plugin_keystore_operations_v1_operations_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1663,7 +1754,11 @@ const file_plugin_keystore_operations_v1_operations_proto_rawDesc = "" +
 	"\rnative_key_id\x18\x01 \x01(\tR\vnativeKeyId\x12M\n" +
 	"\x16management_access_data\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x14managementAccessData\"2\n" +
 	"\x18ExtractKeyRegionResponse\x12\x16\n" +
-	"\x06region\x18\x01 \x01(\tR\x06region*}\n" +
+	"\x06region\x18\x01 \x01(\tR\x06region\"\x1f\n" +
+	"\x1dGetRequiredPermissionsRequest\"\\\n" +
+	"\x1eGetRequiredPermissionsResponse\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\rR\aversion\x12 \n" +
+	"\vpermissions\x18\x02 \x03(\tR\vpermissions*}\n" +
 	"\fKeyAlgorithm\x12\x1d\n" +
 	"\x19KEY_ALGORITHM_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14KEY_ALGORITHM_AES256\x10\x01\x12\x19\n" +
@@ -1673,7 +1768,7 @@ const file_plugin_keystore_operations_v1_operations_proto_rawDesc = "" +
 	"\x14KEY_TYPE_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17KEY_TYPE_SYSTEM_MANAGED\x10\x01\x12\x11\n" +
 	"\rKEY_TYPE_BYOK\x10\x02\x12\x11\n" +
-	"\rKEY_TYPE_HYOK\x10\x032\x91\f\n" +
+	"\rKEY_TYPE_HYOK\x10\x032\xa9\r\n" +
 	"\x1cKeystoreInstanceKeyOperation\x12e\n" +
 	"\x06GetKey\x12,.plugin.keystore.operations.v1.GetKeyRequest\x1a-.plugin.keystore.operations.v1.GetKeyResponse\x12}\n" +
 	"\x0eGetKeyVersions\x124.plugin.keystore.operations.v1.GetKeyVersionsRequest\x1a5.plugin.keystore.operations.v1.GetKeyVersionsResponse\x12n\n" +
@@ -1687,7 +1782,8 @@ const file_plugin_keystore_operations_v1_operations_proto_rawDesc = "" +
 	"\vValidateKey\x121.plugin.keystore.operations.v1.ValidateKeyRequest\x1a2.plugin.keystore.operations.v1.ValidateKeyResponse\x12\x92\x01\n" +
 	"\x15ValidateKeyAccessData\x12;.plugin.keystore.operations.v1.ValidateKeyAccessDataRequest\x1a<.plugin.keystore.operations.v1.ValidateKeyAccessDataResponse\x12\x9e\x01\n" +
 	"\x19TransformCryptoAccessData\x12?.plugin.keystore.operations.v1.TransformCryptoAccessDataRequest\x1a@.plugin.keystore.operations.v1.TransformCryptoAccessDataResponse\x12\x83\x01\n" +
-	"\x10ExtractKeyRegion\x126.plugin.keystore.operations.v1.ExtractKeyRegionRequest\x1a7.plugin.keystore.operations.v1.ExtractKeyRegionResponseBPZNgithub.com/openkcm/plugin-sdk/proto/plugin/keystore/operations/v1;operationsv1b\x06proto3"
+	"\x10ExtractKeyRegion\x126.plugin.keystore.operations.v1.ExtractKeyRegionRequest\x1a7.plugin.keystore.operations.v1.ExtractKeyRegionResponse\x12\x95\x01\n" +
+	"\x16GetRequiredPermissions\x12<.plugin.keystore.operations.v1.GetRequiredPermissionsRequest\x1a=.plugin.keystore.operations.v1.GetRequiredPermissionsResponseBPZNgithub.com/openkcm/plugin-sdk/proto/plugin/keystore/operations/v1;operationsv1b\x06proto3"
 
 var (
 	file_plugin_keystore_operations_v1_operations_proto_rawDescOnce sync.Once
@@ -1702,7 +1798,7 @@ func file_plugin_keystore_operations_v1_operations_proto_rawDescGZIP() []byte {
 }
 
 var file_plugin_keystore_operations_v1_operations_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_plugin_keystore_operations_v1_operations_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_plugin_keystore_operations_v1_operations_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_plugin_keystore_operations_v1_operations_proto_goTypes = []any{
 	(KeyAlgorithm)(0),                         // 0: plugin.keystore.operations.v1.KeyAlgorithm
 	(KeyType)(0),                              // 1: plugin.keystore.operations.v1.KeyType
@@ -1732,21 +1828,23 @@ var file_plugin_keystore_operations_v1_operations_proto_goTypes = []any{
 	(*TransformCryptoAccessDataResponse)(nil), // 25: plugin.keystore.operations.v1.TransformCryptoAccessDataResponse
 	(*ExtractKeyRegionRequest)(nil),           // 26: plugin.keystore.operations.v1.ExtractKeyRegionRequest
 	(*ExtractKeyRegionResponse)(nil),          // 27: plugin.keystore.operations.v1.ExtractKeyRegionResponse
-	(*GetKeyVersionsResponse_KeyVersion)(nil), // 28: plugin.keystore.operations.v1.GetKeyVersionsResponse.KeyVersion
-	nil,                               // 29: plugin.keystore.operations.v1.TransformCryptoAccessDataResponse.TransformedAccessDataEntry
-	(*v1.KeystoreInstanceConfig)(nil), // 30: plugin.keystore.common.v1.KeystoreInstanceConfig
-	(*timestamppb.Timestamp)(nil),     // 31: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),           // 32: google.protobuf.Struct
+	(*GetRequiredPermissionsRequest)(nil),     // 28: plugin.keystore.operations.v1.GetRequiredPermissionsRequest
+	(*GetRequiredPermissionsResponse)(nil),    // 29: plugin.keystore.operations.v1.GetRequiredPermissionsResponse
+	(*GetKeyVersionsResponse_KeyVersion)(nil), // 30: plugin.keystore.operations.v1.GetKeyVersionsResponse.KeyVersion
+	nil,                               // 31: plugin.keystore.operations.v1.TransformCryptoAccessDataResponse.TransformedAccessDataEntry
+	(*v1.KeystoreInstanceConfig)(nil), // 32: plugin.keystore.common.v1.KeystoreInstanceConfig
+	(*timestamppb.Timestamp)(nil),     // 33: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),           // 34: google.protobuf.Struct
 }
 var file_plugin_keystore_operations_v1_operations_proto_depIdxs = []int32{
-	30, // 0: plugin.keystore.operations.v1.RequestParameters.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	32, // 0: plugin.keystore.operations.v1.RequestParameters.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
 	2,  // 1: plugin.keystore.operations.v1.GetKeyRequest.parameters:type_name -> plugin.keystore.operations.v1.RequestParameters
 	0,  // 2: plugin.keystore.operations.v1.GetKeyResponse.algorithm:type_name -> plugin.keystore.operations.v1.KeyAlgorithm
-	31, // 3: plugin.keystore.operations.v1.GetKeyResponse.latest_rotation_time:type_name -> google.protobuf.Timestamp
+	33, // 3: plugin.keystore.operations.v1.GetKeyResponse.latest_rotation_time:type_name -> google.protobuf.Timestamp
 	4,  // 4: plugin.keystore.operations.v1.GetKeyResponse.replica_keys:type_name -> plugin.keystore.operations.v1.ReplicaKey
 	2,  // 5: plugin.keystore.operations.v1.GetKeyVersionsRequest.parameters:type_name -> plugin.keystore.operations.v1.RequestParameters
-	28, // 6: plugin.keystore.operations.v1.GetKeyVersionsResponse.versions:type_name -> plugin.keystore.operations.v1.GetKeyVersionsResponse.KeyVersion
-	30, // 7: plugin.keystore.operations.v1.CreateKeyRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
+	30, // 6: plugin.keystore.operations.v1.GetKeyVersionsResponse.versions:type_name -> plugin.keystore.operations.v1.GetKeyVersionsResponse.KeyVersion
+	32, // 7: plugin.keystore.operations.v1.CreateKeyRequest.config:type_name -> plugin.keystore.common.v1.KeystoreInstanceConfig
 	0,  // 8: plugin.keystore.operations.v1.CreateKeyRequest.algorithm:type_name -> plugin.keystore.operations.v1.KeyAlgorithm
 	1,  // 9: plugin.keystore.operations.v1.CreateKeyRequest.key_type:type_name -> plugin.keystore.operations.v1.KeyType
 	4,  // 10: plugin.keystore.operations.v1.CreateKeyResponse.replica_keys:type_name -> plugin.keystore.operations.v1.ReplicaKey
@@ -1755,16 +1853,16 @@ var file_plugin_keystore_operations_v1_operations_proto_depIdxs = []int32{
 	2,  // 13: plugin.keystore.operations.v1.DisableKeyRequest.parameters:type_name -> plugin.keystore.operations.v1.RequestParameters
 	2,  // 14: plugin.keystore.operations.v1.GetImportParametersRequest.parameters:type_name -> plugin.keystore.operations.v1.RequestParameters
 	0,  // 15: plugin.keystore.operations.v1.GetImportParametersRequest.algorithm:type_name -> plugin.keystore.operations.v1.KeyAlgorithm
-	32, // 16: plugin.keystore.operations.v1.GetImportParametersResponse.import_parameters:type_name -> google.protobuf.Struct
+	34, // 16: plugin.keystore.operations.v1.GetImportParametersResponse.import_parameters:type_name -> google.protobuf.Struct
 	2,  // 17: plugin.keystore.operations.v1.ImportKeyMaterialRequest.parameters:type_name -> plugin.keystore.operations.v1.RequestParameters
-	32, // 18: plugin.keystore.operations.v1.ImportKeyMaterialRequest.import_parameters:type_name -> google.protobuf.Struct
+	34, // 18: plugin.keystore.operations.v1.ImportKeyMaterialRequest.import_parameters:type_name -> google.protobuf.Struct
 	1,  // 19: plugin.keystore.operations.v1.ValidateKeyRequest.key_type:type_name -> plugin.keystore.operations.v1.KeyType
 	0,  // 20: plugin.keystore.operations.v1.ValidateKeyRequest.algorithm:type_name -> plugin.keystore.operations.v1.KeyAlgorithm
-	32, // 21: plugin.keystore.operations.v1.ValidateKeyAccessDataRequest.management:type_name -> google.protobuf.Struct
-	32, // 22: plugin.keystore.operations.v1.ValidateKeyAccessDataRequest.crypto:type_name -> google.protobuf.Struct
-	29, // 23: plugin.keystore.operations.v1.TransformCryptoAccessDataResponse.transformed_access_data:type_name -> plugin.keystore.operations.v1.TransformCryptoAccessDataResponse.TransformedAccessDataEntry
-	32, // 24: plugin.keystore.operations.v1.ExtractKeyRegionRequest.management_access_data:type_name -> google.protobuf.Struct
-	31, // 25: plugin.keystore.operations.v1.GetKeyVersionsResponse.KeyVersion.creation_time:type_name -> google.protobuf.Timestamp
+	34, // 21: plugin.keystore.operations.v1.ValidateKeyAccessDataRequest.management:type_name -> google.protobuf.Struct
+	34, // 22: plugin.keystore.operations.v1.ValidateKeyAccessDataRequest.crypto:type_name -> google.protobuf.Struct
+	31, // 23: plugin.keystore.operations.v1.TransformCryptoAccessDataResponse.transformed_access_data:type_name -> plugin.keystore.operations.v1.TransformCryptoAccessDataResponse.TransformedAccessDataEntry
+	34, // 24: plugin.keystore.operations.v1.ExtractKeyRegionRequest.management_access_data:type_name -> google.protobuf.Struct
+	33, // 25: plugin.keystore.operations.v1.GetKeyVersionsResponse.KeyVersion.creation_time:type_name -> google.protobuf.Timestamp
 	3,  // 26: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetKey:input_type -> plugin.keystore.operations.v1.GetKeyRequest
 	6,  // 27: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetKeyVersions:input_type -> plugin.keystore.operations.v1.GetKeyVersionsRequest
 	8,  // 28: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.CreateKey:input_type -> plugin.keystore.operations.v1.CreateKeyRequest
@@ -1777,20 +1875,22 @@ var file_plugin_keystore_operations_v1_operations_proto_depIdxs = []int32{
 	22, // 35: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ValidateKeyAccessData:input_type -> plugin.keystore.operations.v1.ValidateKeyAccessDataRequest
 	24, // 36: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.TransformCryptoAccessData:input_type -> plugin.keystore.operations.v1.TransformCryptoAccessDataRequest
 	26, // 37: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ExtractKeyRegion:input_type -> plugin.keystore.operations.v1.ExtractKeyRegionRequest
-	5,  // 38: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetKey:output_type -> plugin.keystore.operations.v1.GetKeyResponse
-	7,  // 39: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetKeyVersions:output_type -> plugin.keystore.operations.v1.GetKeyVersionsResponse
-	9,  // 40: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.CreateKey:output_type -> plugin.keystore.operations.v1.CreateKeyResponse
-	11, // 41: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.DeleteKey:output_type -> plugin.keystore.operations.v1.DeleteKeyResponse
-	13, // 42: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.EnableKey:output_type -> plugin.keystore.operations.v1.EnableKeyResponse
-	15, // 43: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.DisableKey:output_type -> plugin.keystore.operations.v1.DisableKeyResponse
-	17, // 44: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetImportParameters:output_type -> plugin.keystore.operations.v1.GetImportParametersResponse
-	19, // 45: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ImportKeyMaterial:output_type -> plugin.keystore.operations.v1.ImportKeyMaterialResponse
-	21, // 46: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ValidateKey:output_type -> plugin.keystore.operations.v1.ValidateKeyResponse
-	23, // 47: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ValidateKeyAccessData:output_type -> plugin.keystore.operations.v1.ValidateKeyAccessDataResponse
-	25, // 48: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.TransformCryptoAccessData:output_type -> plugin.keystore.operations.v1.TransformCryptoAccessDataResponse
-	27, // 49: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ExtractKeyRegion:output_type -> plugin.keystore.operations.v1.ExtractKeyRegionResponse
-	38, // [38:50] is the sub-list for method output_type
-	26, // [26:38] is the sub-list for method input_type
+	28, // 38: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetRequiredPermissions:input_type -> plugin.keystore.operations.v1.GetRequiredPermissionsRequest
+	5,  // 39: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetKey:output_type -> plugin.keystore.operations.v1.GetKeyResponse
+	7,  // 40: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetKeyVersions:output_type -> plugin.keystore.operations.v1.GetKeyVersionsResponse
+	9,  // 41: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.CreateKey:output_type -> plugin.keystore.operations.v1.CreateKeyResponse
+	11, // 42: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.DeleteKey:output_type -> plugin.keystore.operations.v1.DeleteKeyResponse
+	13, // 43: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.EnableKey:output_type -> plugin.keystore.operations.v1.EnableKeyResponse
+	15, // 44: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.DisableKey:output_type -> plugin.keystore.operations.v1.DisableKeyResponse
+	17, // 45: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetImportParameters:output_type -> plugin.keystore.operations.v1.GetImportParametersResponse
+	19, // 46: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ImportKeyMaterial:output_type -> plugin.keystore.operations.v1.ImportKeyMaterialResponse
+	21, // 47: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ValidateKey:output_type -> plugin.keystore.operations.v1.ValidateKeyResponse
+	23, // 48: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ValidateKeyAccessData:output_type -> plugin.keystore.operations.v1.ValidateKeyAccessDataResponse
+	25, // 49: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.TransformCryptoAccessData:output_type -> plugin.keystore.operations.v1.TransformCryptoAccessDataResponse
+	27, // 50: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.ExtractKeyRegion:output_type -> plugin.keystore.operations.v1.ExtractKeyRegionResponse
+	29, // 51: plugin.keystore.operations.v1.KeystoreInstanceKeyOperation.GetRequiredPermissions:output_type -> plugin.keystore.operations.v1.GetRequiredPermissionsResponse
+	39, // [39:52] is the sub-list for method output_type
+	26, // [26:39] is the sub-list for method input_type
 	26, // [26:26] is the sub-list for extension type_name
 	26, // [26:26] is the sub-list for extension extendee
 	0,  // [0:26] is the sub-list for field type_name
@@ -1804,14 +1904,14 @@ func file_plugin_keystore_operations_v1_operations_proto_init() {
 	file_plugin_keystore_operations_v1_operations_proto_msgTypes[3].OneofWrappers = []any{}
 	file_plugin_keystore_operations_v1_operations_proto_msgTypes[6].OneofWrappers = []any{}
 	file_plugin_keystore_operations_v1_operations_proto_msgTypes[8].OneofWrappers = []any{}
-	file_plugin_keystore_operations_v1_operations_proto_msgTypes[26].OneofWrappers = []any{}
+	file_plugin_keystore_operations_v1_operations_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_plugin_keystore_operations_v1_operations_proto_rawDesc), len(file_plugin_keystore_operations_v1_operations_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

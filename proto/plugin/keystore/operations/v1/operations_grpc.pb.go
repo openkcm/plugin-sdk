@@ -31,6 +31,7 @@ const (
 	KeystoreInstanceKeyOperation_ValidateKeyAccessData_FullMethodName     = "/plugin.keystore.operations.v1.KeystoreInstanceKeyOperation/ValidateKeyAccessData"
 	KeystoreInstanceKeyOperation_TransformCryptoAccessData_FullMethodName = "/plugin.keystore.operations.v1.KeystoreInstanceKeyOperation/TransformCryptoAccessData"
 	KeystoreInstanceKeyOperation_ExtractKeyRegion_FullMethodName          = "/plugin.keystore.operations.v1.KeystoreInstanceKeyOperation/ExtractKeyRegion"
+	KeystoreInstanceKeyOperation_GetRequiredPermissions_FullMethodName    = "/plugin.keystore.operations.v1.KeystoreInstanceKeyOperation/GetRequiredPermissions"
 )
 
 // KeystoreInstanceKeyOperationClient is the client API for KeystoreInstanceKeyOperation service.
@@ -67,6 +68,11 @@ type KeystoreInstanceKeyOperationClient interface {
 	TransformCryptoAccessData(ctx context.Context, in *TransformCryptoAccessDataRequest, opts ...grpc.CallOption) (*TransformCryptoAccessDataResponse, error)
 	// ExtractKeyRegion extracts the region from key attributes
 	ExtractKeyRegion(ctx context.Context, in *ExtractKeyRegionRequest, opts ...grpc.CallOption) (*ExtractKeyRegionResponse, error)
+	// GetRequiredPermissions returns the permission set that this plugin
+	// version needs. Caller uses this and compares the returned version
+	// against the stored PermissionVersion to decide whether
+	// ReconcilePermissions must be called on the management plugin.
+	GetRequiredPermissions(ctx context.Context, in *GetRequiredPermissionsRequest, opts ...grpc.CallOption) (*GetRequiredPermissionsResponse, error)
 }
 
 type keystoreInstanceKeyOperationClient struct {
@@ -197,6 +203,16 @@ func (c *keystoreInstanceKeyOperationClient) ExtractKeyRegion(ctx context.Contex
 	return out, nil
 }
 
+func (c *keystoreInstanceKeyOperationClient) GetRequiredPermissions(ctx context.Context, in *GetRequiredPermissionsRequest, opts ...grpc.CallOption) (*GetRequiredPermissionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetRequiredPermissionsResponse)
+	err := c.cc.Invoke(ctx, KeystoreInstanceKeyOperation_GetRequiredPermissions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // KeystoreInstanceKeyOperationServer is the server API for KeystoreInstanceKeyOperation service.
 // All implementations must embed UnimplementedKeystoreInstanceKeyOperationServer
 // for forward compatibility.
@@ -231,6 +247,11 @@ type KeystoreInstanceKeyOperationServer interface {
 	TransformCryptoAccessData(context.Context, *TransformCryptoAccessDataRequest) (*TransformCryptoAccessDataResponse, error)
 	// ExtractKeyRegion extracts the region from key attributes
 	ExtractKeyRegion(context.Context, *ExtractKeyRegionRequest) (*ExtractKeyRegionResponse, error)
+	// GetRequiredPermissions returns the permission set that this plugin
+	// version needs. Caller uses this and compares the returned version
+	// against the stored PermissionVersion to decide whether
+	// ReconcilePermissions must be called on the management plugin.
+	GetRequiredPermissions(context.Context, *GetRequiredPermissionsRequest) (*GetRequiredPermissionsResponse, error)
 	mustEmbedUnimplementedKeystoreInstanceKeyOperationServer()
 }
 
@@ -276,6 +297,9 @@ func (UnimplementedKeystoreInstanceKeyOperationServer) TransformCryptoAccessData
 }
 func (UnimplementedKeystoreInstanceKeyOperationServer) ExtractKeyRegion(context.Context, *ExtractKeyRegionRequest) (*ExtractKeyRegionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ExtractKeyRegion not implemented")
+}
+func (UnimplementedKeystoreInstanceKeyOperationServer) GetRequiredPermissions(context.Context, *GetRequiredPermissionsRequest) (*GetRequiredPermissionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetRequiredPermissions not implemented")
 }
 func (UnimplementedKeystoreInstanceKeyOperationServer) mustEmbedUnimplementedKeystoreInstanceKeyOperationServer() {
 }
@@ -515,6 +539,24 @@ func _KeystoreInstanceKeyOperation_ExtractKeyRegion_Handler(srv interface{}, ctx
 	return interceptor(ctx, in, info, handler)
 }
 
+func _KeystoreInstanceKeyOperation_GetRequiredPermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRequiredPermissionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(KeystoreInstanceKeyOperationServer).GetRequiredPermissions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: KeystoreInstanceKeyOperation_GetRequiredPermissions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(KeystoreInstanceKeyOperationServer).GetRequiredPermissions(ctx, req.(*GetRequiredPermissionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // KeystoreInstanceKeyOperation_ServiceDesc is the grpc.ServiceDesc for KeystoreInstanceKeyOperation service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -569,6 +611,10 @@ var KeystoreInstanceKeyOperation_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExtractKeyRegion",
 			Handler:    _KeystoreInstanceKeyOperation_ExtractKeyRegion_Handler,
+		},
+		{
+			MethodName: "GetRequiredPermissions",
+			Handler:    _KeystoreInstanceKeyOperation_GetRequiredPermissions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

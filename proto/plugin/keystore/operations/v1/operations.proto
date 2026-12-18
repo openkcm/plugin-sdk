@@ -48,6 +48,12 @@ service KeystoreInstanceKeyOperation {
 
   // ExtractKeyRegion extracts the region from key attributes
   rpc ExtractKeyRegion(ExtractKeyRegionRequest) returns (ExtractKeyRegionResponse);
+
+  // GetRequiredPermissions returns the permission set that this plugin
+  // version needs. Caller uses this and compares the returned version
+  // against the stored PermissionVersion to decide whether
+  // ReconcilePermissions must be called on the management plugin.
+  rpc GetRequiredPermissions(GetRequiredPermissionsRequest) returns (GetRequiredPermissionsResponse);
 }
 
 // KeyAlgorithm defines the supported key algorithms across all operations
@@ -211,4 +217,14 @@ message ExtractKeyRegionRequest {
 // ExtractKeyRegionResponse contains the extracted key region
 message ExtractKeyRegionResponse {
   string region = 1; // The extracted region from the key attributes
+}
+
+message GetRequiredPermissionsRequest {}
+
+// GetRequiredPermissionsResponse carries the permissions required by the
+// keystore provider at the declared version.
+message GetRequiredPermissionsResponse {
+  // version must be incremented whenever permissions are added or removed.
+  uint32 version = 1;
+  repeated string permissions = 2;
 }
