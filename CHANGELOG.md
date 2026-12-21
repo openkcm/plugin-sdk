@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.19.4 (2026-12-18)
+
+## What's Changed
+* fix: pin actions to SHA by @cb80 in https://github.com/openkcm/plugin-sdk/pull/203
+* fix(deps): bump golang.org/x/sys from 0.50.0 to 0.51.0 in the gomod-group group by @dependabot[bot] in https://github.com/openkcm/plugin-sdk/pull/208
+* fix(deps): bump buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go from 1.36.12-20260825204119-511051f7f437.2 to 1.36.12-20261204210525-474a40234d2e.2 by @dependabot[bot] in https://github.com/openkcm/plugin-sdk/pull/209
+* fix: explicitly handle required secrets instead of inheriting all by @cb80 in https://github.com/openkcm/plugin-sdk/pull/206
+* feat: add interface to reconcile keystore plugin IAM permissions by @minh-nghia in https://github.com/openkcm/plugin-sdk/pull/207
+* fix(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 in the actions-group group by @dependabot[bot] in https://github.com/openkcm/plugin-sdk/pull/210
+* fix(deps): bump the gomod-group group with 3 updates by @dependabot[bot] in https://github.com/openkcm/plugin-sdk/pull/211
+
+
+**Full Changelog**: https://github.com/openkcm/plugin-sdk/compare/v0.19.3...v0.19.4
+
 ## 0.19.3 (2026-12-02)
 
 ## What's Changed
